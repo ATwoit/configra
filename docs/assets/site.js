@@ -135,7 +135,7 @@
   function staticScene(s) {
     host.textContent = `${s.host} — ssh`
     body.innerHTML = s.lines.map(([p, c]) => `<span class="pr">${esc(p)}</span>${esc(c)}`).join('\n')
-    fillCard(s); card.classList.add('show')
+    fillCard(s); card.classList.add('show'); document.dispatchEvent(new Event('cfg:catch'))
   }
   async function play() {
     for (let i = 0; ; i = (i + 1) % SCENES.length) {
@@ -155,7 +155,7 @@
         await sleep(380)
       }
       await sleep(500)
-      fillCard(s); card.classList.add('show')
+      fillCard(s); card.classList.add('show'); document.dispatchEvent(new Event('cfg:catch'))
       await sleep(5200)
       await waitVisible()
     }
