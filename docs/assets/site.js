@@ -35,6 +35,21 @@
   }
   $$('.lang button').forEach(b => b.addEventListener('click', () => applyLang(b.dataset.lang, true)))
 
+  /* ---------------- visit statistics (no cookies; skipped with "Do Not Track") ---------------- */
+  const API = String(CFG.api || '').replace(/\/$/, '')
+  function track(kind) {
+    if (!API || navigator.doNotTrack === '1') return
+    const data = JSON.stringify({ kind, path: location.pathname.replace(/^\/configra/, '') || '/', ref: document.referrer, lang })
+    try { navigator.sendBeacon(API + '/api/v1/hit', new Blob([data], { type: 'text/plain' })) } catch { /* ignore */ }
+  }
+  track('view')
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a')
+    if (!a) return
+    if (/(^|\/)demo\//.test(a.getAttribute('href') || '')) track('demo')
+    if (a.dataset.track === 'download') track('download')
+  })
+
   /* ---------------- theme (light / dark, remembers the choice) ---------------- */
   $('#themeBtn').addEventListener('click', () => {
     const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'
@@ -168,7 +183,7 @@
     const mb = exe ? (exe.size / 1048576).toFixed(1).replace('.', lang === 'en' ? '.' : ',') : ''
     relBox.innerHTML = `
       <div class="rel-ver"><strong>${esc(ver)}</strong><span>${t('dl_date')} ${date}${exe ? `, ${mb} ${lang === 'en' ? 'MB' : lang === 'az' ? 'MB' : 'МБ'}` : ''}</span></div>
-      ${exe ? `<a class="btn btn-solid" href="${exe.browser_download_url}">
+      ${exe ? `<a class="btn btn-solid" data-track="download" href="${exe.browser_download_url}">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>${t('dl_btn')}</a>` : ''}
       ${sha ? `<p class="rel-sha">${t('dl_sha')}<code>${sha}</code></p>` : ''}
       <a class="rel-all" href="${release.html_url || relPage}">${t('dl_all')}</a>`
@@ -177,32 +192,53 @@
     .then(r => r.ok ? r.json() : null).catch(() => null)
     .then(j => { release = j; relState = 'done'; renderRelease() })
 
-  /* ---------------- contacts ---------------- */
-  const dlg = $('#contact')
+  /* ---------------- contacts + request form ---------------- */
+  const dlg = $('#contact'), form = $('#leadForm')
+  let openedAt = 0
   function renderContacts() {
-    const box = $('#ctLinks'), out = []
-    const ico = {
-      mail: '<svg viewBox="0 0 24 24"><path d="M4 6h16v12H4z M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
-      tg: '<svg viewBox="0 0 24 24"><path d="M21 4 3 11l6 2 2 6 3-4 5 4z M9 13l9-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
-      wa: '<svg viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
-    }
-    if (CFG.email) out.push(`<a class="btn btn-solid" href="mailto:${CFG.email}?subject=${encodeURIComponent(t('ct_mail_subject'))}&body=${encodeURIComponent(t('ct_mail_body'))}">${ico.mail}${t('ct_email')}</a>`)
-    if (CFG.telegram) out.push(`<a class="btn btn-line" href="https://t.me/${CFG.telegram.replace(/^@/, '')}" target="_blank" rel="noopener">${ico.tg}${t('ct_tg')}</a>`)
-    if (CFG.whatsapp) out.push(`<a class="btn btn-line" href="https://wa.me/${CFG.whatsapp.replace(/\D/g, '')}?text=${encodeURIComponent(t('ct_mail_subject'))}" target="_blank" rel="noopener">${ico.wa}${t('ct_wa')}</a>`)
-    box.innerHTML = out.join('') || `<p class="muted">${t('ct_none')}</p>`
-    // the same contacts, visible on the page itself
     const links = []
-    if (CFG.email) links.push(`<a href="mailto:${CFG.email}">${CFG.email}</a>`)
+    if (CFG.email) links.push(`<a href="mailto:${CFG.email}?subject=${encodeURIComponent(t('ct_mail_subject'))}&body=${encodeURIComponent(t('ct_mail_body'))}">${CFG.email}</a>`)
     if (CFG.telegram) links.push(`<a href="https://t.me/${CFG.telegram.replace(/^@/, '')}" target="_blank" rel="noopener">Telegram @${CFG.telegram.replace(/^@/, '')}</a>`)
     if (CFG.whatsapp) links.push(`<a href="https://wa.me/${CFG.whatsapp.replace(/\D/g, '')}" target="_blank" rel="noopener">WhatsApp</a>`)
+    $('#ctLinks').innerHTML = links.join('')
+    // the same contacts, visible on the page itself
     $('#prContacts').innerHTML = links.join('')
     $('#ftContacts').innerHTML = links.join('')
   }
-  $$('[data-contact]').forEach(b => b.addEventListener('click', () => {
+  function openForm(plan) {
     renderContacts()
+    form.reset()
+    if (plan) form.elements.plan.value = plan
+    $('#ctErr').textContent = ''
+    $('#ctDone').hidden = true
+    form.querySelector('.ct-grid').hidden = false
+    form.querySelector('.ct-actions').hidden = false
+    openedAt = Date.now()
     if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '')
-  }))
+    setTimeout(() => form.elements.name.focus(), 50)
+  }
+  $$('[data-contact]').forEach(b => b.addEventListener('click', () => openForm(b.dataset.plan || '')))
+  $('#ctClose').addEventListener('click', () => dlg.close())
   dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close() })
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault()
+    const f = Object.fromEntries(new FormData(form).entries())
+    const err = $('#ctErr')
+    err.textContent = ''
+    if (!f.email.trim() && !f.phone.trim()) { err.textContent = t('lf_err_contact'); return }
+    if (f.email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.trim())) { err.textContent = t('lf_err_email'); return }
+    if (!API) { err.textContent = t('lf_err_net'); return }
+    const btn = $('#ctSend'); btn.disabled = true
+    try {
+      const r = await fetch(API + '/api/v1/lead', { method: 'POST', headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ ...f, lang, elapsed: Date.now() - openedAt }) })
+      const j = await r.json().catch(() => ({}))
+      if (!r.ok || !j.ok) { err.textContent = t(j.error === 'rate' ? 'lf_err_rate' : j.error === 'email' ? 'lf_err_email' : j.error === 'contact' ? 'lf_err_contact' : 'lf_err_net'); return }
+      form.querySelector('.ct-grid').hidden = true
+      form.querySelector('.ct-actions').hidden = true
+      $('#ctDone').hidden = false
+    } catch { err.textContent = t('lf_err_net') } finally { btn.disabled = false }
+  })
 
   $('#year').textContent = new Date().getFullYear()
   applyLang(lang, false)

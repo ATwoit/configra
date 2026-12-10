@@ -15,10 +15,10 @@
 <link rel="preload" href="assets/fonts/unbounded-cyrillic-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/onest-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts.css">
-<link rel="stylesheet" href="assets/site.css?v=3">
+<link rel="stylesheet" href="assets/site.css?v=5">
 <script>try{var s=localStorage.getItem('cfg_theme');document.documentElement.dataset.theme=s||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
-<script src="config.js?v=3"></script>
-<script src="assets/i18n.js?v=3"></script>
+<script src="config.js?v=5"></script>
+<script src="assets/i18n.js?v=5"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -40,6 +40,7 @@
       <a href="#features" data-i18n="nav_features">Возможности</a>
       <a href="#start" data-i18n="nav_start">Как начать</a>
       <a href="#pricing" data-i18n="nav_pricing">Тарифы</a>
+      <a href="guide/" data-i18n="nav_guide">Документация</a>
       <a href="#faq" data-i18n="nav_faq">Вопросы</a>
       <a href="demo/" class="nav-demo" data-i18n="nav_demo">Демо</a>
     </nav>
@@ -233,28 +234,47 @@
   <section class="pricing" id="pricing">
     <div class="wrap">
       <h2 data-i18n="pr_title">Тарифы</h2>
-      <p class="sec-sub" data-i18n="pr_sub">Цена зависит от числа устройств и площадок. Напишите нам — ответим в течение рабочего дня.</p>
+      <p class="sec-sub" data-i18n="pr_sub"></p>
       <p class="direct" id="prContacts"></p>
-      <div class="tiers">
+      <div class="trial-strip">
+        <div><b data-i18n="pr_trial">Пробный</b> <span data-i18n="pr_trial_text"></span></div>
+        <a class="btn btn-line btn-sm" href="#download" data-i18n="pr_trial_btn">Скачать</a>
+      </div>
+      <div class="tiers tiers4">
         <article class="tier">
-          <h3 data-i18n="pr_trial">Пробный</h3>
-          <p class="tier-p" data-i18n="pr_trial_p">30 дней бесплатно</p>
-          <ul><li data-i18n="pr_trial_1">Все функции без ограничений</li><li data-i18n="pr_trial_2">Без регистрации и карты</li><li data-i18n="pr_trial_3">Данные сохраняются при покупке</li></ul>
-          <a class="btn btn-line" href="#download" data-i18n="pr_trial_btn">Скачать</a>
+          <h3 data-i18n="pr_start"></h3>
+          <p class="tier-dev" data-i18n="pr_start_dev"></p>
+          <p class="tier-price"><b>119</b> <span>AZN</span><small data-i18n="pr_year"></small></p>
+          <p class="tier-per"><span class="usd">≈ $70</span> <span data-i18n="pr_start_per"></span></p>
+          <ul><li data-i18n="pr_f_all"></li><li data-i18n="pr_f_mail"></li></ul>
+          <button class="btn btn-line" type="button" data-contact data-plan="Start" data-i18n="pr_btn"></button>
         </article>
         <article class="tier tier-main">
-          <h3 data-i18n="pr_std">Стандарт</h3>
-          <p class="tier-p" data-i18n="pr_std_p">Для одной площадки</p>
-          <ul><li data-i18n="pr_std_1">Один сервер Configra</li><li data-i18n="pr_std_2">Обновления в течение срока лицензии</li><li data-i18n="pr_std_3">Поддержка по почте и в Telegram</li><li data-i18n="pr_std_4">Лицензия на год с продлением</li></ul>
-          <button class="btn btn-solid" type="button" data-contact data-i18n="pr_btn">Запросить цену</button>
+          <h3 data-i18n="pr_std"></h3>
+          <p class="tier-dev" data-i18n="pr_std_dev"></p>
+          <p class="tier-price"><b>319</b> <span>AZN</span><small data-i18n="pr_year"></small></p>
+          <p class="tier-per"><span class="usd">≈ $188</span> <span data-i18n="pr_std_per"></span></p>
+          <ul><li data-i18n="pr_f_all"></li><li data-i18n="pr_f_mail"></li><li data-i18n="pr_f_updates"></li></ul>
+          <button class="btn btn-solid" type="button" data-contact data-plan="Standard" data-i18n="pr_btn"></button>
         </article>
         <article class="tier">
-          <h3 data-i18n="pr_ent">Предприятие</h3>
-          <p class="tier-p" data-i18n="pr_ent_p">Для нескольких площадок</p>
-          <ul><li data-i18n="pr_ent_1">Несколько серверов и филиалов</li><li data-i18n="pr_ent_2">Приоритетная поддержка</li><li data-i18n="pr_ent_3">Помощь с внедрением и настройкой syslog</li><li data-i18n="pr_ent_4">Доработка под ваше оборудование</li></ul>
-          <button class="btn btn-line" type="button" data-contact data-i18n="pr_btn">Запросить цену</button>
+          <h3 data-i18n="pr_biz"></h3>
+          <p class="tier-dev" data-i18n="pr_biz_dev"></p>
+          <p class="tier-price"><b>679</b> <span>AZN</span><small data-i18n="pr_year"></small></p>
+          <p class="tier-per"><span class="usd">≈ $399</span> <span data-i18n="pr_biz_per"></span></p>
+          <ul><li data-i18n="pr_f_all"></li><li data-i18n="pr_f_mail"></li><li data-i18n="pr_f_updates"></li><li data-i18n="pr_f_setup"></li></ul>
+          <button class="btn btn-line" type="button" data-contact data-plan="Business" data-i18n="pr_btn"></button>
+        </article>
+        <article class="tier">
+          <h3 data-i18n="pr_ent"></h3>
+          <p class="tier-dev" data-i18n="pr_ent_dev"></p>
+          <p class="tier-price"><b><span data-i18n="pr_from"></span> 1400</b> <span>AZN</span><small data-i18n="pr_year"></small></p>
+          <p class="tier-per"><span class="usd">≈ $824</span></p>
+          <ul><li data-i18n="pr_f_unlim"></li><li data-i18n="pr_f_multi"></li><li data-i18n="pr_f_priority"></li><li data-i18n="pr_f_custom"></li></ul>
+          <button class="btn btn-line" type="button" data-contact data-plan="Enterprise" data-i18n="pr_btn"></button>
         </article>
       </div>
+      <p class="price-note" data-i18n="pr_note"></p>
     </div>
   </section>
 
@@ -311,6 +331,7 @@
     </div>
     <div class="foot-col">
       <b data-i18n="ft_more">Ещё</b>
+      <a href="guide/" data-i18n="nav_guide">Документация</a>
       <a id="relLink" href="https://github.com/ATwoit/configra/releases" data-i18n="ft_releases">Релизы на GitHub</a>
       <a href="#faq" data-i18n="nav_faq">Вопросы</a>
     </div>
@@ -319,14 +340,27 @@
 </footer>
 
 <dialog id="contact" class="contact" aria-labelledby="ctTitle">
-  <form method="dialog" class="ct-in">
-    <h2 id="ctTitle" data-i18n="ct_title">Запросить цену</h2>
-    <p data-i18n="ct_sub">Напишите, сколько у вас устройств и площадок, — пришлём предложение.</p>
-    <div class="ct-links" id="ctLinks"></div>
-    <button class="btn btn-line" value="close" data-i18n="ct_close">Закрыть</button>
+  <form class="ct-in" id="leadForm" novalidate>
+    <button type="button" class="ct-x" id="ctClose" data-i18n-title="ct_close" aria-label="Close">×</button>
+    <h2 id="ctTitle" data-i18n="ct_title">Запросить предложение</h2>
+    <p data-i18n="ct_sub"></p>
+    <div class="ct-grid">
+      <label><span data-i18n="lf_name"></span><input name="name" autocomplete="name" maxlength="100"></label>
+      <label><span data-i18n="lf_company"></span><input name="company" autocomplete="organization" maxlength="150"></label>
+      <label><span data-i18n="lf_email"></span><input name="email" type="email" autocomplete="email" maxlength="150"></label>
+      <label><span data-i18n="lf_phone"></span><input name="phone" type="tel" autocomplete="tel" maxlength="50" placeholder="+994"></label>
+      <label><span data-i18n="lf_devices"></span><select name="devices"><option value="">—</option><option>≤ 25</option><option>26–100</option><option>101–300</option><option>300+</option></select></label>
+      <label><span data-i18n="lf_plan"></span><select name="plan"><option value="">—</option><option value="Start" data-i18n="pr_start"></option><option value="Standard" data-i18n="pr_std"></option><option value="Business" data-i18n="pr_biz"></option><option value="Enterprise" data-i18n="pr_ent"></option></select></label>
+      <label class="ct-wide"><span data-i18n="lf_message"></span><textarea name="message" rows="3" maxlength="2000"></textarea></label>
+      <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+    </div>
+    <p class="ct-err" id="ctErr" role="alert"></p>
+    <div class="ct-actions"><button class="btn btn-solid" type="submit" id="ctSend" data-i18n="lf_send"></button></div>
+    <div class="ct-done" id="ctDone" hidden><b data-i18n="lf_done_t"></b><p data-i18n="lf_done"></p></div>
+    <div class="ct-alt"><span data-i18n="lf_or"></span><span class="ct-links" id="ctLinks"></span></div>
   </form>
 </dialog>
 
-<script src="assets/site.js?v=3"></script>
+<script src="assets/site.js?v=5"></script>
 </body>
 </html>
