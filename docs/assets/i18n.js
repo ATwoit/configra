@@ -48,10 +48,10 @@ window.I18N = {
     s3: 'Включите syslog', s3_t: 'Configra покажет готовые команды для каждого производителя. С этой минуты каждое изменение попадает в журнал.',
 
     sec_title: 'Ваши данные остаются у вас',
-    sec_sub: 'Configra работает внутри вашей сети. Ей не нужен интернет, облако или учётная запись у нас.',
+    sec_sub: 'Configra работает внутри вашей сети. Конфигурации, пароли и журналы остаются на вашем сервере — наружу уходит только проверка лицензии.',
     sec_1: 'Пароли устройств зашифрованы в базе', sec_2: 'Двухфакторный вход по коду из приложения',
     sec_3: 'Роли пользователей и вход через Active Directory', sec_4: 'Блокировка после неудачных попыток и выход по бездействию',
-    sec_5: 'Журнал аудита всех действий в программе', sec_6: 'Лицензия — файл, проверка без интернета',
+    sec_5: 'Журнал аудита всех действий в программе', sec_6: 'Лицензия по ключу или файлом — для закрытых сетей без интернета',
 
     pr_title: 'Тарифы',
     pr_sub: 'Цена зависит от числа устройств и площадок. Напишите нам — ответим в течение рабочего дня.',
@@ -77,9 +77,9 @@ window.I18N = {
     dl_linux: 'Версия для Linux в разработке.',
 
     faq_title: 'Вопросы',
-    q1: 'Нужен ли Configra доступ в интернет?', a1: 'Нет. Программа работает внутри вашей сети, лицензия проверяется по подписи в файле. Интернет нужен только для уведомлений в Telegram, если вы их включите.',
+    q1: 'Нужен ли Configra интернет?', a1: 'Для активации по ключу серверу нужен исходящий HTTPS к серверу лицензий: раз в несколько часов он отправляет номер лицензии, имя сервера, версию программы и число устройств — без конфигураций и паролей. Для закрытых сетей без интернета мы выдаём лицензию-файл.',
     q2: 'Где хранятся конфигурации и пароли?', a2: 'На вашем сервере, в папке данных программы. Пароли устройств и хранилища зашифрованы, ключ лежит рядом с базой и не покидает сервер.',
-    q3: 'Что будет, когда закончится пробный период или лицензия?', a3: 'Все данные останутся доступны для просмотра и выгрузки. После окончания лицензии есть 14 дней запаса, потом новые бэкапы приостанавливаются до установки новой лицензии.',
+    q3: 'Что будет, когда закончится пробный период или лицензия?', a3: 'Все данные останутся доступны для просмотра и выгрузки. После окончания лицензии есть 14 дней запаса, потом новые бэкапы приостанавливаются до продления. Продление по ключу приходит само — ничего переустанавливать не нужно.',
     q4: 'Как программа узнаёт, кто поменял конфигурацию?', a4: 'Устройства отправляют syslog на сервер Configra. Программа разбирает сообщения Cisco, Huawei, HPE, Juniper, Fortinet, MikroTik и других и показывает пользователя, IP и команду.',
     q5: 'Можно перенести Configra на другой сервер?', a5: 'Да. Экспортируйте настройки или возьмите копию базы и установите на новом сервере. Если лицензия привязана к серверу, мы бесплатно перевыпустим её.',
     q6: 'Будет ли версия для Linux?', a6: 'Да, она в работе. Пока Configra устанавливается на Windows.',
@@ -143,10 +143,10 @@ window.I18N = {
     s3: 'Turn on syslog', s3_t: 'Configra shows ready commands for each vendor. From then on every change lands in the journal.',
 
     sec_title: 'Your data stays with you',
-    sec_sub: 'Configra runs inside your network. It needs no internet, no cloud and no account with us.',
+    sec_sub: 'Configra runs inside your network. Configs, passwords and logs stay on your server — only the license check goes out.',
     sec_1: 'Device passwords are encrypted in the database', sec_2: 'Two-factor sign-in with an authenticator app',
     sec_3: 'User roles and Active Directory sign-in', sec_4: 'Lockout after failed attempts and sign-out when idle',
-    sec_5: 'Audit log of every action in the program', sec_6: 'The license is a file, checked without internet',
+    sec_5: 'Audit log of every action in the program', sec_6: 'License by key, or as a file for isolated networks',
 
     pr_title: 'Pricing',
     pr_sub: 'The price depends on the number of devices and sites. Write to us and we will reply within one business day.',
@@ -172,9 +172,9 @@ window.I18N = {
     dl_linux: 'A Linux version is in the works.',
 
     faq_title: 'FAQ',
-    q1: 'Does Configra need internet access?', a1: 'No. It runs inside your network and the license is checked by the signature in the file. Internet is needed only for Telegram notifications, if you turn them on.',
+    q1: 'Does Configra need internet access?', a1: 'Activation by key needs outgoing HTTPS to the license server: every few hours it sends the license number, server name, program version and device count — no configs, no passwords. For isolated networks we issue a license file that works without internet.',
     q2: 'Where are configurations and passwords stored?', a2: 'On your server, in the program data folder. Device and vault passwords are encrypted; the key stays next to the database and never leaves the server.',
-    q3: 'What happens when the trial or license ends?', a3: 'All data stays available to view and export. After a license ends there are 14 days of grace, then new backups pause until a new license is installed.',
+    q3: 'What happens when the trial or license ends?', a3: 'All data stays available to view and export. After a license ends there are 14 days of grace, then new backups pause until it is renewed. A renewal for a key license arrives by itself — nothing to reinstall.',
     q4: 'How does it know who changed a configuration?', a4: 'Devices send syslog to the Configra server. The program parses messages from Cisco, Huawei, HPE, Juniper, Fortinet, MikroTik and others and shows the user, IP and command.',
     q5: 'Can I move Configra to another server?', a5: 'Yes. Export the settings or take a database copy and install on the new server. If your license is bound to a server, we will reissue it for free.',
     q6: 'Will there be a Linux version?', a6: 'Yes, it is in the works. For now Configra installs on Windows.',
@@ -238,10 +238,10 @@ window.I18N = {
     s3: 'Syslog-u aktiv edin', s3_t: 'Configra hər istehsalçı üçün hazır əmrləri göstərir. Bu andan hər dəyişiklik jurnala düşür.',
 
     sec_title: 'Məlumatlarınız sizdə qalır',
-    sec_sub: 'Configra sizin şəbəkənizin daxilində işləyir. Ona internet, bulud və ya bizdə hesab lazım deyil.',
+    sec_sub: 'Configra sizin şəbəkənizin daxilində işləyir. Konfiqurasiyalar, şifrələr və jurnallar serverinizdə qalır — xaricə yalnız lisenziya yoxlaması gedir.',
     sec_1: 'Cihaz şifrələri bazada şifrələnib', sec_2: 'Tətbiqdəki kodla iki faktorlu giriş',
     sec_3: 'İstifadəçi rolları və Active Directory ilə giriş', sec_4: 'Uğursuz cəhdlərdən sonra bloklama və fəaliyyətsizlikdə çıxış',
-    sec_5: 'Proqramdakı bütün əməliyyatların audit jurnalı', sec_6: 'Lisenziya fayldır, internetsiz yoxlanılır',
+    sec_5: 'Proqramdakı bütün əməliyyatların audit jurnalı', sec_6: 'Lisenziya açarla və ya qapalı şəbəkələr üçün faylla',
 
     pr_title: 'Tariflər',
     pr_sub: 'Qiymət cihazların və obyektlərin sayından asılıdır. Bizə yazın — bir iş günü ərzində cavab verəcəyik.',
@@ -267,9 +267,9 @@ window.I18N = {
     dl_linux: 'Linux versiyası hazırlanır.',
 
     faq_title: 'Suallar',
-    q1: 'Configra-ya internet lazımdırmı?', a1: 'Xeyr. Proqram şəbəkənizin daxilində işləyir, lisenziya fayldakı imza ilə yoxlanılır. İnternet yalnız Telegram bildirişlərini aktiv etsəniz lazımdır.',
+    q1: 'Configra-ya internet lazımdırmı?', a1: 'Açarla aktivləşdirmə üçün serverə lisenziya serverinə çıxan HTTPS lazımdır: bir neçə saatdan bir o, lisenziya nömrəsini, serverin adını, proqram versiyasını və cihaz sayını göndərir — konfiqurasiya və şifrələr olmadan. İnternetsiz qapalı şəbəkələr üçün lisenziya faylı veririk.',
     q2: 'Konfiqurasiyalar və şifrələr harada saxlanılır?', a2: 'Sizin serverinizdə, proqramın məlumat qovluğunda. Cihaz və seyf şifrələri şifrələnib, açar bazanın yanındadır və serverdən çıxmır.',
-    q3: 'Sınaq dövrü və ya lisenziya bitəndə nə olur?', a3: 'Bütün məlumatlar baxış və ixrac üçün əlçatan qalır. Lisenziya bitdikdən sonra 14 gün ehtiyat müddəti var, sonra yeni lisenziya quraşdırılana qədər yeni bekaplar dayandırılır.',
+    q3: 'Sınaq dövrü və ya lisenziya bitəndə nə olur?', a3: 'Bütün məlumatlar baxış və ixrac üçün əlçatan qalır. Lisenziya bitdikdən sonra 14 gün ehtiyat müddəti var, sonra uzadılana qədər yeni bekaplar dayandırılır. Açarlı lisenziyanın uzadılması özü gəlir — heç nəyi yenidən quraşdırmaq lazım deyil.',
     q4: 'Proqram konfiqurasiyanı kimin dəyişdiyini necə bilir?', a4: 'Cihazlar syslog-u Configra serverinə göndərir. Proqram Cisco, Huawei, HPE, Juniper, Fortinet, MikroTik və digərlərinin mesajlarını təhlil edir və istifadəçini, IP-ni və əmri göstərir.',
     q5: 'Configra-nı başqa serverə köçürmək olarmı?', a5: 'Bəli. Tənzimləmələri ixrac edin və ya bazanın nüsxəsini götürüb yeni serverdə quraşdırın. Lisenziya serverə bağlıdırsa, onu pulsuz yenidən verəcəyik.',
     q6: 'Linux versiyası olacaqmı?', a6: 'Bəli, üzərində işləyirik. Hələlik Configra Windows-da quraşdırılır.',
