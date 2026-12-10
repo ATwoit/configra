@@ -23,6 +23,9 @@
     document.documentElement.lang = l
     $$('[data-i18n]').forEach(el => { el.innerHTML = t(el.dataset.i18n) })
     $$('[data-i18n-alt]').forEach(el => { el.alt = t(el.dataset.i18nAlt) })
+    $$('[data-i18n-title]').forEach(el => { el.title = t(el.dataset.i18nTitle); el.setAttribute('aria-label', el.title) })
+    const si = $('#showImg'); if (si) si.src = `assets/shots/home_${l}.webp`
+    $$('a[href^="demo/"]').forEach(a => { a.href = `demo/?lang=${l}` })
     document.title = t('meta_title')
     $('meta[name="description"]').content = t('meta_desc')
     $$('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === l)))
@@ -31,6 +34,25 @@
     renderContacts()
   }
   $$('.lang button').forEach(b => b.addEventListener('click', () => applyLang(b.dataset.lang, true)))
+
+  /* ---------------- theme (light / dark, remembers the choice) ---------------- */
+  $('#themeBtn').addEventListener('click', () => {
+    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'
+    document.documentElement.dataset.theme = next
+    try { localStorage.setItem('cfg_theme', next) } catch { /* ignore */ }
+  })
+
+  /* ---------------- mobile menu ---------------- */
+  const burger = $('#burger'), nav = $('.nav')
+  burger.addEventListener('click', () => { const o = nav.classList.toggle('open'); burger.setAttribute('aria-expanded', String(o)) })
+  $$('.nav a').forEach(a => a.addEventListener('click', () => { nav.classList.remove('open'); burger.setAttribute('aria-expanded', 'false') }))
+
+  /* ---------------- product showcase: straightens up when it scrolls into view ---------------- */
+  const frame = $('#showFrame')
+  if (frame) {
+    if (reduced || !('IntersectionObserver' in window)) frame.classList.add('flat')
+    else new IntersectionObserver((es, ob) => { if (es[0].isIntersecting) { frame.classList.add('flat'); ob.disconnect() } }, { threshold: 0.35 }).observe(frame)
+  }
 
   /* ---------------- header border on scroll ---------------- */
   const top = $('.top')

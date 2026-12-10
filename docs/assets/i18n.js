@@ -2,6 +2,12 @@
 // Values may contain simple HTML (<b>, <br>, <a>).
 window.I18N = {
   ru: {
+    nav_demo: 'Демо', hero_demo: 'Открыть демо', theme_toggle: 'Светлая / тёмная тема',
+    show_open: 'Открыть демо в браузере', show_cap: 'Это настоящая программа на демо-данных: 22 устройства, месяц бэкапов и журнал изменений. Без установки и регистрации.',
+    how_title: 'Как это устроено', how_sw: 'Коммутаторы', how_rt: 'Маршрутизаторы', how_fw: 'Межсетевые экраны',
+    how_ssh: 'SSH: копия конфига каждую ночь', how_syslog: 'syslog: кто и что поменял', how_server: 'ваш сервер Windows',
+    how_browser: 'Браузер', how_browser_s: 'журнал, сравнение, карта', how_tg: 'Telegram и почта', how_tg_s: 'ошибки, изменения',
+    ft_product: 'Продукт', ft_contact: 'Связаться', ft_more: 'Ещё',
     meta_title: 'Configra — резервные копии конфигураций и журнал изменений сети',
     meta_desc: 'Configra каждый день сохраняет конфигурации коммутаторов, маршрутизаторов и межсетевых экранов, записывает, кто и что поменял, и показывает разницу строка за строкой. Работает на вашем сервере Windows.',
     nav_features: 'Возможности', nav_start: 'Как начать', nav_pricing: 'Тарифы', nav_faq: 'Вопросы',
@@ -97,6 +103,12 @@ window.I18N = {
   },
 
   en: {
+    nav_demo: 'Demo', hero_demo: 'Open the demo', theme_toggle: 'Light / dark theme',
+    show_open: 'Open the demo in your browser', show_cap: 'The real program on demo data: 22 devices, a month of backups and a change journal. No install, no sign-up.',
+    how_title: 'How it works', how_sw: 'Switches', how_rt: 'Routers', how_fw: 'Firewalls',
+    how_ssh: 'SSH: config backup every night', how_syslog: 'syslog: who changed what', how_server: 'your Windows server',
+    how_browser: 'Browser', how_browser_s: 'journal, compare, map', how_tg: 'Telegram and e-mail', how_tg_s: 'errors, changes',
+    ft_product: 'Product', ft_contact: 'Contact', ft_more: 'More',
     meta_title: 'Configra — network configuration backup and change journal',
     meta_desc: 'Configra backs up switch, router and firewall configurations every day, records who changed what and shows the difference line by line. Runs on your own Windows server.',
     nav_features: 'Features', nav_start: 'Get started', nav_pricing: 'Pricing', nav_faq: 'FAQ',
@@ -192,6 +204,12 @@ window.I18N = {
   },
 
   az: {
+    nav_demo: 'Demo', hero_demo: 'Demonu aç', theme_toggle: 'Açıq / tünd tema',
+    show_open: 'Demonu brauzerdə aç', show_cap: 'Demo məlumatlarla real proqram: 22 cihaz, bir aylıq bekaplar və dəyişiklik jurnalı. Quraşdırma və qeydiyyat olmadan.',
+    how_title: 'Necə işləyir', how_sw: 'Svitçlər', how_rt: 'Routerlər', how_fw: 'Firewall-lar',
+    how_ssh: 'SSH: hər gecə konfiq nüsxəsi', how_syslog: 'syslog: kim nəyi dəyişdi', how_server: 'sizin Windows serveriniz',
+    how_browser: 'Brauzer', how_browser_s: 'jurnal, müqayisə, xəritə', how_tg: 'Telegram və e-poçt', how_tg_s: 'xətalar, dəyişikliklər',
+    ft_product: 'Məhsul', ft_contact: 'Əlaqə', ft_more: 'Digər',
     meta_title: 'Configra — şəbəkə konfiqurasiyalarının ehtiyat nüsxəsi və dəyişiklik jurnalı',
     meta_desc: 'Configra hər gün svitç, router və firewall konfiqurasiyalarını saxlayır, kimin nəyi dəyişdiyini qeyd edir və fərqi sətir-sətir göstərir. Sizin Windows serverinizdə işləyir.',
     nav_features: 'İmkanlar', nav_start: 'Necə başlamaq', nav_pricing: 'Tariflər', nav_faq: 'Suallar',
