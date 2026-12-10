@@ -168,6 +168,13 @@
     if (CFG.telegram) out.push(`<a class="btn btn-line" href="https://t.me/${CFG.telegram.replace(/^@/, '')}" target="_blank" rel="noopener">${ico.tg}${t('ct_tg')}</a>`)
     if (CFG.whatsapp) out.push(`<a class="btn btn-line" href="https://wa.me/${CFG.whatsapp.replace(/\D/g, '')}?text=${encodeURIComponent(t('ct_mail_subject'))}" target="_blank" rel="noopener">${ico.wa}${t('ct_wa')}</a>`)
     box.innerHTML = out.join('') || `<p class="muted">${t('ct_none')}</p>`
+    // the same contacts, visible on the page itself
+    const links = []
+    if (CFG.email) links.push(`<a href="mailto:${CFG.email}">${CFG.email}</a>`)
+    if (CFG.telegram) links.push(`<a href="https://t.me/${CFG.telegram.replace(/^@/, '')}" target="_blank" rel="noopener">Telegram @${CFG.telegram.replace(/^@/, '')}</a>`)
+    if (CFG.whatsapp) links.push(`<a href="https://wa.me/${CFG.whatsapp.replace(/\D/g, '')}" target="_blank" rel="noopener">WhatsApp</a>`)
+    $('#prContacts').innerHTML = links.join('')
+    $('#ftContacts').innerHTML = links.join('')
   }
   $$('[data-contact]').forEach(b => b.addEventListener('click', () => {
     renderContacts()
