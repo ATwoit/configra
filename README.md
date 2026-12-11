@@ -1,9 +1,6 @@
-<p align="center"><img src="docs/favicon.svg" width="72" alt=""></p>
 <h1 align="center">Configra</h1>
 <p align="center">Network configuration backup and change journal for switches, routers and firewalls.<br>
-<a href="https://atwoit.github.io/configra/">Website</a> · <a href="https://github.com/ATwoit/configra/releases/latest">Download for Windows</a></p>
-
-![Configra](docs/og.png)
+<a href="https://configra.org/">Website</a> · <a href="https://github.com/ATwoit/configra/releases/latest">Download for Windows</a></p>
 
 ## English
 Configra backs up the configurations of your network devices every night, records every change from syslog (who, from where, which command) and shows the difference between any two versions line by line. It runs on your own Windows server: configurations, passwords and logs never leave it. A key license checks in with the license server over HTTPS; isolated networks get a license file.
@@ -21,4 +18,4 @@ Configra hər gecə şəbəkə cihazlarının konfiqurasiyalarını saxlayır, s
 **Quraşdırma:** [Releases](https://github.com/ATwoit/configra/releases/latest) bölməsindən `Configra-Setup-<versiya>.exe` faylını yükləyin və serverdə işə salın. 30 günlük sınaq, bütün funksiyalar. Linux versiyası hazırlanır.
 
 ---
-This repository holds the website and the installers only. Configra is commercial software; the source code is not published.
+This repository holds the installers only; the website is at https://configra.org. Configra is commercial software; the source code is not published.
