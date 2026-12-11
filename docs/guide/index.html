@@ -2,6 +2,9 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://api.github.com https://configra-license.configracorporation.workers.dev; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Документация Configra</title>
 <meta name="description" content="Установка Configra, лицензия, добавление устройств, настройка syslog для Cisco, Huawei, HP, Aruba, Juniper, FortiGate, MikroTik, TP-Link и решения частых проблем.">
@@ -10,7 +13,7 @@
 <link rel="stylesheet" href="../assets/fonts.css">
 <link rel="stylesheet" href="../assets/site.css?v=5">
 <link rel="stylesheet" href="guide.css?v=1">
-<script>try{var s=localStorage.getItem('cfg_theme');document.documentElement.dataset.theme=s||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+<script src="../assets/boot.js?v=1"></script>
 <script src="../config.js?v=5"></script>
 <script src="guide-data.js?v=1"></script>
 </head>
