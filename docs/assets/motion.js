@@ -207,13 +207,28 @@
     for (let k = 1; k < path.length; k++) { const d = Math.hypot(path[k].x - path[k - 1].x, path[k].y - path[k - 1].y); seg.push(d); len += d }
     return { path, seg, len, s: 0, v: 120 + Math.random() * 90, c: Math.random() < 0.7 ? 'cyan' : (Math.random() < 0.5 ? 'amber' : 'blue') }
   }
-  function at(p) {
-    let s = p.s
+  function at(p, s = p.s) {
+    if (s <= 0) return p.path[0]
     for (let k = 0; k < p.seg.length; k++) {
-      if (s <= p.seg[k]) { const a = p.path[k], b = p.path[k + 1], t = s / p.seg[k]; return { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t } }
+      if (s <= p.seg[k]) { const a = p.path[k], b = p.path[k + 1], t = p.seg[k] ? s / p.seg[k] : 0; return { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t } }
       s -= p.seg[k]
     }
     return p.path[p.path.length - 1]
+  }
+  // the trail as points along the actual route (so it bends around corners instead of cutting across),
+  // each with a 0..1 brightness: 1 at the head, 0 at the far end of the tail
+  function tail(p, tailLen) {
+    const headS = Math.min(p.s, p.len), startS = Math.max(0, headS - tailLen), span = headS - startS || 1
+    const out = [], push = (s) => { const q = at(p, s); out.push({ x: q.x, y: q.y, a: (s - startS) / span }) }
+    push(startS)
+    let acc = 0
+    for (let k = 0; k < p.seg.length; k++) {
+      const end = acc + p.seg[k]
+      if (end > startS && end < headS) push(end)       // keep the real corner points between tail and head
+      acc = end
+    }
+    push(headS)
+    return out
   }
   function frameDraw(now) {
     if (!running) return
@@ -235,21 +250,30 @@
     })
     // packets
     if (now > spawnAt && packets.length < 14) { const p = route(); if (p) packets.push(p); spawnAt = now + 220 + Math.random() * 380 }
+    const glow = col.k > 1          // dark theme: let overlapping trails add up and glow
+    if (glow) ctx.globalCompositeOperation = 'lighter'
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round'
     packets = packets.filter(p => {
       p.s += p.v * dt
-      const done = p.s >= p.len, pos = at(p), color = col[p.c]
-      const fade = clamp((p.len - p.s) / 60, 0, 1)
-      // short tail
-      const back = at({ ...p, s: Math.max(0, p.s - 40) })
-      const g = ctx.createLinearGradient(back.x, back.y, pos.x, pos.y)
-      g.addColorStop(0, 'transparent'); g.addColorStop(1, color)
-      ctx.globalAlpha = 0.9 * fade; ctx.strokeStyle = g; ctx.lineWidth = 2
-      ctx.beginPath(); ctx.moveTo(back.x, back.y); ctx.lineTo(pos.x, pos.y); ctx.stroke()
-      ctx.fillStyle = color; ctx.shadowColor = color; ctx.shadowBlur = 10
-      ctx.beginPath(); ctx.arc(pos.x, pos.y, 3, 0, 6.283); ctx.fill()
-      ctx.shadowBlur = 0; ctx.globalAlpha = 1
+      const done = p.s >= p.len, color = col[p.c], head = at(p, Math.min(p.s, p.len))
+      // fade in on spawn and out as it lands, so nothing pops in or out
+      const fade = clamp((p.len - p.s) / 70, 0, 1) * clamp(p.s / 26, 0, 1)
+      const t = tail(p, 54)
+      for (let k = 1; k < t.length; k++) {
+        const a = t[k - 1], b = t[k]
+        ctx.globalAlpha = b.a * b.a * 0.95 * fade     // brighter and thicker toward the head
+        ctx.strokeStyle = color; ctx.lineWidth = 0.5 + b.a * 2.4
+        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke()
+      }
+      // glowing head with a soft halo
+      ctx.shadowColor = color; ctx.shadowBlur = glow ? 15 : 9; ctx.fillStyle = color
+      ctx.globalAlpha = 0.9 * fade
+      ctx.beginPath(); ctx.arc(head.x, head.y, 2.6, 0, 6.283); ctx.fill()
+      ctx.shadowBlur = 0
       return !done
     })
+    ctx.globalAlpha = 1
+    if (glow) ctx.globalCompositeOperation = 'source-over'
     // ripples from the console when a change is caught
     ripples = ripples.filter(r => {
       r.t += dt
